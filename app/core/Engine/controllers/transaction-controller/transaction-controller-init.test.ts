@@ -11,7 +11,8 @@ import { NetworkController } from '@metamask/network-controller';
 import { selectSwapsChainFeatureFlags } from '../../../../reducers/swaps';
 import { selectShouldUseSmartTransaction } from '../../../../selectors/smartTransactionsController';
 import { getGlobalChainId } from '../../../../util/networks/global-network';
-import { submitSmartTransactionHook } from '../../../../util/smart-transactions/smart-publish-hook';
+import { submitSmartTransactionHook, submitBatchSmartTransactionHook } from '../../../../util/smart-transactions/smart-publish-hook';
+import { getTransactionById } from '../../../../util/transactions';
 import { ExtendedControllerMessenger } from '../../../ExtendedControllerMessenger';
 import { buildControllerInitRequestMock } from '../../utils/test-utils';
 import { TransactionControllerInitMessenger } from '../../messengers/transaction-controller-messenger';
@@ -31,6 +32,20 @@ jest.mock('../../../../selectors/smartTransactionsController');
 jest.mock('../../../../util/networks/global-network');
 jest.mock('../../../../util/smart-transactions/smart-publish-hook');
 jest.mock('./event-handlers/metrics');
+jest.mock('../../../../util/transactions', () => ({
+  getTransactionById: jest.fn((id, controller) => {
+    return {
+      id,
+      chainId: '0x1',
+      status: 'approved',
+      time: 123,
+      txParams: {
+        from: '0x123',
+      },
+      networkClientId: 'selectedNetworkClientId',
+    };
+  }),
+}));
 
 /**
  * Build a mock NetworkController.
@@ -268,6 +283,53 @@ describe('Transaction Controller Init', () => {
         shouldUseSmartTransaction: true,
       }),
     );
+  });
+
+  it('publishBatch hook calls submitBatchSmartTransactionHook', () => {
+    const mockTransactionMeta = {
+      id: '123',
+      chainId: '0x1',
+      status: 'approved',
+      time: 123,
+      txParams: {
+        from: '0x123',
+      },
+      networkClientId: 'selectedNetworkClientId',
+    };
+    
+    jest.spyOn(require('../../../../util/transactions'), 'getTransactionById')
+      .mockReturnValue(mockTransactionMeta);
+    
+    selectShouldUseSmartTransactionMock.mockReturnValue(true);
+    
+    const submitBatchSmartTransactionHookSpy = jest.spyOn(
+      require('../../../../util/smart-transactions/smart-publish-hook'),
+      'submitBatchSmartTransactionHook'
+    ).mockResolvedValue({ results: [{ transactionHash: '0xhash' }] });
+    
+    const hooks = testConstructorOption('hooks');
+    
+    const mockTransactions = [{
+      id: '123',
+      signedTx: '0x1234' as any
+    }];
+    
+    hooks?.publishBatch?.({
+      transactions: mockTransactions as any,
+      from: '0x123',
+      networkClientId: 'selectedNetworkClientId'
+    });
+    
+    expect(submitBatchSmartTransactionHookSpy).toHaveBeenCalled();
+    
+    expect(submitBatchSmartTransactionHookSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        transactions: mockTransactions,
+        shouldUseSmartTransaction: true,
+      })
+    );
+
+    submitBatchSmartTransactionHookSpy.mockRestore();
   });
 
   it('determines incoming transactions based on preferences', () => {
