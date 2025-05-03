@@ -6,6 +6,11 @@ const styleSheet = () =>
       marginTop: 24,
       marginBottom: 16,
     },
+    spinner: {
+      marginVertical: 32,
+      flexDirection: 'row',
+      justifyContent: 'center',
+    },
     account_info: {
       flexDirection: 'column',
       justifyContent: 'space-between',
