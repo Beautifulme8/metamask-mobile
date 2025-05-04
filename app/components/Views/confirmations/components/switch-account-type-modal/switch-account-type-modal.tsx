@@ -32,7 +32,7 @@ const SwitchAccountTypeModal = () => {
   return (
     <BottomSheet>
       <View style={styles.wrapper}>
-        {pending || true ? (
+        {pending ? (
           <View style={styles.spinner}>
             <Spinner />
           </View>
