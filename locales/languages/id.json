@@ -446,6 +446,14 @@
     "multisrp": {
       "title": "Tambahkan beberapa Frasa Pemulihan Rahasia",
       "subtitle": "Impor dan gunakan beberapa dompet di MetaMask"
+    },
+    "solana": {
+      "title": "Kini mendukung Solana",
+      "subtitle": "Buat akun Solana untuk memulai"
+    },
+    "backupAndSync": {
+      "title": "Introducing backup and sync",
+      "subtitle": "Back up your accounts and sync settings."
     }
   },
   "wallet": {
@@ -730,6 +738,7 @@
     "receive": "TERIMA"
   },
   "accounts": {
+    "srp_index": "SRP #{{index}}",
     "snap_account_tag": "Snap (Beta)",
     "create_new_account": "Buat akun baru",
     "import_account": "Impor akun",
@@ -985,8 +994,6 @@
     "network_rpc_url_label": "URL RPC",
     "network_rpc_name_label": "Nama RPC",
     "network_rpc_placeholder": "Jaringan RPC Baru",
-    "network_failover_rpc_url_label": "Pengalihan URL RPC",
-    "failover": "Pengalihan",
     "network_chain_id_label": "ID Chain",
     "network_chain_id_placeholder": "ID Chain",
     "network_symbol_label": "Simbol",
@@ -3505,6 +3512,7 @@
     "connect_hardware_wallet": "Hubungkan akun",
     "import_wallet_or_account": "Impor dompet atau akun",
     "add_account": "Buat akun baru",
+    "add_multichain_account": "Create a new {{networkName}} account",
     "create_an_account": "Buat akun baru",
     "add_new_account": "Akun Ethereum",
     "import_srp": "Frasa Pemulihan Rahasia",
@@ -3512,7 +3520,11 @@
     "import_account": "Kunci pribadi",
     "add_bitcoin_account_testnet": "Akun testnet Bitcoin",
     "add_bitcoin_account_mainnet": "Akun Bitcoin",
-    "add_solana_account": "Akun Solana"
+    "add_solana_account": "Akun Solana",
+    "headers": {
+      "bitcoin": "Bitcoin",
+      "solana": "Solana"
+    }
   },
   "show_nft": {
     "show_nft_title": "Tampilkan NFT",
@@ -3535,13 +3547,14 @@
     "title": "Solana di MetaMask",
     "create_solana_account": "Buat akun Solana",
     "not_now": "Tidak sekarang",
-    "got_it": "Mengerti",
+    "view_solana_account": "Lihat akun Solana",
     "feature_1_title": "Kirim, terima, dan tukar token",
     "feature_1_description": "Transfer dan bertransaksi dengan token seperti SOL, USDC, dan lainnya.",
     "feature_2_title": "Impor akun Solana",
     "feature_2_description": "Impor Frasa Pemulihan Rahasia untuk memindahkan akun Solana dari dompet lain.",
     "feature_3_title": "Fitur lainnya segera hadir",
-    "feature_3_description": "Dapp Solana, NFT, dukungan dompet perangkat keras, dan lainnya segera hadir."
+    "feature_3_description": "Dapp Solana, NFT, dukungan dompet perangkat keras, dan lainnya segera hadir.",
+    "learn_more": "Pelajari selengkapnya tentang akun Solana"
   },
   "ipfs_gateway_banner": {
     "ipfs_gateway_banner_title": "Gateway IPFS",
@@ -3575,6 +3588,9 @@
       "body_prefix": "Anda bisa menghasilkan hingga",
       "body_suffix": "per tahun dengan meminjamkan {{tokenSymbol}} milik Anda.",
       "start_earning": "Mulai menghasilkan"
+    },
+    "service_interruption_banner": {
+      "maintenance_message": "Kami sedang dalam perbaikan dan akan segera kembali online!"
     }
   },
   "stake": {
@@ -3715,6 +3731,10 @@
     "sheet": {
       "title_off": "Nonaktifkan fungsionalitas dasar",
       "description_off": "Artinya, Anda tidak akan benar-benar mengoptimalkan waktu di MetaMask. Fitur dasar (seperti detail token, pengaturan gas optimal, dan lainnya) tidak akan tersedia untuk Anda.",
+      "description_off2": "Turning this off also disables all features within",
+      "description_off2_related_features1": "security and privacy, backup and sync",
+      "description_off2_related_features1_and": "and",
+      "description_off2_related_features2": "notifications.",
       "title_on": "Aktifkan fungsionalitas dasar",
       "description_on": "Untuk mengoptimalkan waktu di MetaMask, Anda perlu mengaktifkan fitur ini. Fungsi dasar (seperti detail token, pengaturan gas optimal, notifikasi, dan lainnya) penting untuk pengalaman web3.",
       "checkbox_label": "Saya memahami dan ingin melanjutkan",
@@ -3804,7 +3824,8 @@
       "permit_revoke": "Hapus izin",
       "permit_NFTs": "Permintaan penarikan",
       "signature_siwe": "Permintaan masuk",
-      "contract_interaction": "Permintaan transaksi"
+      "contract_interaction": "Permintaan transaksi",
+      "transfer": "Transfer request"
     },
     "sub_title": {
       "permit": "Situs ini meminta izin untuk menggunakan token Anda.",
@@ -3856,7 +3877,8 @@
     "none": "Kosong",
     "advanced_details": "Detail lanjutan",
     "interacting_with": "Berinteraksi dengan",
-    "review": "Review"
+    "review": "Tinjau",
+    "transferRequest": "Transfer request"
   },
   "change_in_simulation_modal": {
     "title": "Hasil telah berubah",
@@ -3908,9 +3930,9 @@
     "fetching_quote": "Mengambil kuotasi"
   },
   "quote_expired_modal": {
-    "title": "New quotes are available",
-    "description": "Rates update every 10 seconds, so tap Get new quote when you're ready.",
-    "get_new_quote": "Get new quote"
+    "title": "Kuotasi baru tersedia",
+    "description": "Harga diperbarui setiap 10 detik, jadi ketuk Dapatkan kuotasi baru jika sudah siap.",
+    "get_new_quote": "Dapatkan kuotasi baru"
   },
   "bridge_transaction_details": {
     "status": "Status",
@@ -3926,5 +3948,26 @@
     "transaction_details": "Detail Transaksi",
     "bridge_to_chain": "Bridge ke {{chainName}}",
     "recipient": "Penerima"
+  },
+  "backupAndSync": {
+    "title": "Backup and sync",
+    "description": "Back up your accounts and sync settings.",
+    "enabling": "Enabling backup and sync",
+    "disabling": "Disabling backup and sync",
+    "enable": {
+      "title": "Turn on backup and sync",
+      "confirmation": "When you turn on backup and sync, you’re also turning on basic functionality. Do you want to continue?",
+      "description": "Backup and sync lets us store encrypted data for your custom settings and features. This keeps your MetaMask experience the same across devices and restores settings and features if you ever need to reinstall MetaMask.",
+      "updatePreferences": "You can update your preferences at any time in",
+      "settingsPath": "Settings > Backup and sync."
+    },
+    "privacyLink": "Learn how we protect your privacy",
+    "features": {
+      "accounts": "Accounts"
+    },
+    "manageWhatYouSync": {
+      "title": "Manage what you sync",
+      "description": "Turn on what’s synced between your devices."
+    }
   }
 }

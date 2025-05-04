@@ -446,6 +446,14 @@
     "multisrp": {
       "title": "Добавьте несколько секретных фраз для восстановления",
       "subtitle": "Импорт и использование нескольких кошельков в MetaMask"
+    },
+    "solana": {
+      "title": "Теперь поддерживается Solana",
+      "subtitle": "Создайте счет Solana, чтобы приступить к делу"
+    },
+    "backupAndSync": {
+      "title": "Introducing backup and sync",
+      "subtitle": "Back up your accounts and sync settings."
     }
   },
   "wallet": {
@@ -730,6 +738,7 @@
     "receive": "ПОЛУЧИТЬ"
   },
   "accounts": {
+    "srp_index": "SRP #{{index}}",
     "snap_account_tag": "Snaps (бета-версия)",
     "create_new_account": "Создать новый счет",
     "import_account": "Импортировать счет",
@@ -982,11 +991,9 @@
     "networks_desc": "Добавляйте и редактируйте пользовательские сети RPC",
     "network_name_label": "Имя сети",
     "network_name_placeholder": "Имя сети (необязательно)",
-    "network_rpc_url_label": "URL-адрес RPC",
+    "network_rpc_url_label": "URL RPC",
     "network_rpc_name_label": "Имя RPC",
     "network_rpc_placeholder": "Новая сеть RPC",
-    "network_failover_rpc_url_label": "URL-адрес отказоустойчивого RPC",
-    "failover": "Отказоустойчивость",
     "network_chain_id_label": "ID блокчейна",
     "network_chain_id_placeholder": "ID блокчейна",
     "network_symbol_label": "Символ",
@@ -3505,6 +3512,7 @@
     "connect_hardware_wallet": "Подключить счет",
     "import_wallet_or_account": "Импортировать кошелек или счет",
     "add_account": "Создать новый счет",
+    "add_multichain_account": "Create a new {{networkName}} account",
     "create_an_account": "Создать новый счет",
     "add_new_account": "Счет Ethereum",
     "import_srp": "Секретная фраза для восстановления",
@@ -3512,7 +3520,11 @@
     "import_account": "Закрытый ключ",
     "add_bitcoin_account_testnet": "Счет тестнета Биткойна",
     "add_bitcoin_account_mainnet": "Счет Биткойн",
-    "add_solana_account": "Счет Solana"
+    "add_solana_account": "Счет Solana",
+    "headers": {
+      "bitcoin": "Bitcoin",
+      "solana": "Solana"
+    }
   },
   "show_nft": {
     "show_nft_title": "Показать NFT",
@@ -3535,13 +3547,14 @@
     "title": "Solana на MetaMask",
     "create_solana_account": "Создать счет Solana",
     "not_now": "Не сейчас",
-    "got_it": "Понятно",
+    "view_solana_account": "Смотреть счет Solana",
     "feature_1_title": "Отправляйте, получайте и обменивайте токены",
     "feature_1_description": "Выполняйте переводы и совершайте транзакции с помощью токенов, таких как SOL, USDC и другие.",
     "feature_2_title": "Импортировать счета Solana",
     "feature_2_description": "Импортируйте секретную фразу для восстановления, чтобы перенести свой счет Solana из другого кошелька.",
     "feature_3_title": "Скоро появятся новые функции",
-    "feature_3_description": "Скоро появятся dapps Solana, NFT, поддержка аппаратного кошелька и многое другое."
+    "feature_3_description": "Скоро появятся dapps Solana, NFT, поддержка аппаратного кошелька и многое другое.",
+    "learn_more": "Узнайте больше о счетах Solana"
   },
   "ipfs_gateway_banner": {
     "ipfs_gateway_banner_title": "Шлюз IPFS",
@@ -3575,6 +3588,9 @@
       "body_prefix": "Вы могли бы заработать до",
       "body_suffix": "в год, дав взаймы свои {{tokenSymbol}}.",
       "start_earning": "Начать зарабатывать"
+    },
+    "service_interruption_banner": {
+      "maintenance_message": "Мы закрыты на техобслуживание. Скоро вернемся в сеть!"
     }
   },
   "stake": {
@@ -3715,6 +3731,10 @@
     "sheet": {
       "title_off": "Выключить базовый функционал",
       "description_off": "Это означает, что вы не сможете полностью оптимизировать свое время в MetaMask. Вам будут недоступны базовые функции (например, сведения о токенах, оптимальные настройки газа и т. д.).",
+      "description_off2": "Turning this off also disables all features within",
+      "description_off2_related_features1": "security and privacy, backup and sync",
+      "description_off2_related_features1_and": "and",
+      "description_off2_related_features2": "notifications.",
       "title_on": "Включить базовый функционал",
       "description_on": "Чтобы оптимизировать свое время в MetaMask, вам необходимо включить эту функцию. Базовые функции (например, сведения о токенах, оптимальные настройки газа, уведомления и другие) важны для работы с web3.",
       "checkbox_label": "Я понимаю и хочу продолжить",
@@ -3804,7 +3824,8 @@
       "permit_revoke": "Удалить разрешение",
       "permit_NFTs": "Запрос на вывод средств",
       "signature_siwe": "Запрос на вход",
-      "contract_interaction": "Запрос транзакции"
+      "contract_interaction": "Запрос транзакции",
+      "transfer": "Transfer request"
     },
     "sub_title": {
       "permit": "Этот сайт запрашивает разрешение на трату ваших токенов.",
@@ -3856,7 +3877,8 @@
     "none": "Нет",
     "advanced_details": "Дополнительные сведения",
     "interacting_with": "Взаимодействие с",
-    "review": "Review"
+    "review": "Проверить",
+    "transferRequest": "Transfer request"
   },
   "change_in_simulation_modal": {
     "title": "Результаты изменились",
@@ -3908,9 +3930,9 @@
     "fetching_quote": "Получение котировки"
   },
   "quote_expired_modal": {
-    "title": "New quotes are available",
-    "description": "Rates update every 10 seconds, so tap Get new quote when you're ready.",
-    "get_new_quote": "Get new quote"
+    "title": "Доступны новые котировки",
+    "description": "Курсы обновляются каждые 10 секунд, поэтому нажмите «Получить новую котировку», когда будете готовы.",
+    "get_new_quote": "Получить новую котировку"
   },
   "bridge_transaction_details": {
     "status": "Статус",
@@ -3926,5 +3948,26 @@
     "transaction_details": "Сведения о транзакции",
     "bridge_to_chain": "Мост к {{chainName}}",
     "recipient": "Получатель"
+  },
+  "backupAndSync": {
+    "title": "Backup and sync",
+    "description": "Back up your accounts and sync settings.",
+    "enabling": "Enabling backup and sync",
+    "disabling": "Disabling backup and sync",
+    "enable": {
+      "title": "Turn on backup and sync",
+      "confirmation": "When you turn on backup and sync, you’re also turning on basic functionality. Do you want to continue?",
+      "description": "Backup and sync lets us store encrypted data for your custom settings and features. This keeps your MetaMask experience the same across devices and restores settings and features if you ever need to reinstall MetaMask.",
+      "updatePreferences": "You can update your preferences at any time in",
+      "settingsPath": "Settings > Backup and sync."
+    },
+    "privacyLink": "Learn how we protect your privacy",
+    "features": {
+      "accounts": "Accounts"
+    },
+    "manageWhatYouSync": {
+      "title": "Manage what you sync",
+      "description": "Turn on what’s synced between your devices."
+    }
   }
 }

@@ -446,6 +446,14 @@
     "multisrp": {
       "title": "Προσθήκη πολλαπλών Φράσεων Μυστικής Ανάκτησης",
       "subtitle": "Εισαγωγή και χρήση πολλαπλών πορτοφολιών στο MetaMask"
+    },
+    "solana": {
+      "title": "Υποστηρίζουμε τώρα την Solana",
+      "subtitle": "Δημιουργήστε λογαριασμό στην Solana για να ξεκινήσετε"
+    },
+    "backupAndSync": {
+      "title": "Introducing backup and sync",
+      "subtitle": "Back up your accounts and sync settings."
     }
   },
   "wallet": {
@@ -730,6 +738,7 @@
     "receive": "ΛΗΨΗ"
   },
   "accounts": {
+    "srp_index": "SRP #{{index}}",
     "snap_account_tag": "Snaps (Beta)",
     "create_new_account": "Δημιουργία νέου λογαριασμού",
     "import_account": "Εισαγωγή λογαριασμού",
@@ -982,11 +991,9 @@
     "networks_desc": "Προσθέστε και επεξεργαστείτε προσαρμοσμένα δίκτυα RPC",
     "network_name_label": "Όνομα Δικτύου",
     "network_name_placeholder": "Όνομα Δικτύου (προαιρετικό)",
-    "network_rpc_url_label": "Διεύθυνση URL του RPC",
+    "network_rpc_url_label": "Διεύθυνση Url του RPC",
     "network_rpc_name_label": "Όνομα του RPC",
     "network_rpc_placeholder": "Νέο Δίκτυο RPC",
-    "network_failover_rpc_url_label": "Απέτυχε η διεύθυνση URL του RPC",
-    "failover": "Αποτυχία",
     "network_chain_id_label": "Αναγνωριστικό αλυσίδας",
     "network_chain_id_placeholder": "Αναγνωριστικό αλυσίδας",
     "network_symbol_label": "Σύμβολο",
@@ -3505,6 +3512,7 @@
     "connect_hardware_wallet": "Σύνδεση ενός λογαριασμού",
     "import_wallet_or_account": "Εισαγωγή πορτοφολιού ή λογαριασμού",
     "add_account": "Δημιουργία νέου λογαριασμού",
+    "add_multichain_account": "Create a new {{networkName}} account",
     "create_an_account": "Δημιουργία νέου λογαριασμού",
     "add_new_account": "Λογαριασμός στο Ethereum",
     "import_srp": "Μυστική Φράση Ανάκτησης",
@@ -3512,7 +3520,11 @@
     "import_account": "Ιδιωτικό κλειδί",
     "add_bitcoin_account_testnet": "Λογαριασμός στο Bitcoin testnet",
     "add_bitcoin_account_mainnet": "Λογαριασμός στο Bitcoin",
-    "add_solana_account": "Λογαριασμός στο Solana"
+    "add_solana_account": "Λογαριασμός στο Solana",
+    "headers": {
+      "bitcoin": "Bitcoin",
+      "solana": "Solana"
+    }
   },
   "show_nft": {
     "show_nft_title": "Εμφάνιση των NFT",
@@ -3535,13 +3547,14 @@
     "title": "Η Solana στο MetaMask",
     "create_solana_account": "Δημιουργία λογαριασμού στη Solana",
     "not_now": "Όχι τώρα",
-    "got_it": "Εντάξει",
+    "view_solana_account": "Προβολή λογαριασμού στην Solana",
     "feature_1_title": "Αποστολή, λήψη και ανταλλαγή tokens",
     "feature_1_description": "Μεταφέρετε και πραγματοποιήστε συναλλαγές με tokens όπως SOL, USDC και άλλα.",
     "feature_2_title": "Εισαγωγή λογαριασμών στη Solana",
     "feature_2_description": "Εισάγετε την Μυστική Φράση Ανάκτησης για να μεταφέρετε τον λογαριασμό σας στη Solana από άλλο πορτοφόλι.",
     "feature_3_title": "Περισσότερες λειτουργίες έρχονται σύντομα",
-    "feature_3_description": "Εφαρμογές στη Solana, NFT, υποστήριξη πορτοφολιού υλικού και πολλά άλλα σύντομα."
+    "feature_3_description": "Εφαρμογές στη Solana, NFT, υποστήριξη πορτοφολιού υλικού και πολλά άλλα σύντομα.",
+    "learn_more": "Μάθετε περισσότερα για τους λογαριασμούς στην Solana"
   },
   "ipfs_gateway_banner": {
     "ipfs_gateway_banner_title": "Πύλη IPFS",
@@ -3575,6 +3588,9 @@
       "body_prefix": "Μπορείτε να κερδίσετε έως και",
       "body_suffix": "ανά έτος δανείζοντας τα {{tokenSymbol}} σας.",
       "start_earning": "Ξεκινήστε να κερδίζετε"
+    },
+    "service_interruption_banner": {
+      "maintenance_message": "Είμαστε εκτός λειτουργίας για συντήρηση. Θα επανέλθουμε σύντομα!"
     }
   },
   "stake": {
@@ -3715,6 +3731,10 @@
     "sheet": {
       "title_off": "Απενεργοποίηση βασικών λειτουργιών",
       "description_off": "Αυτό σημαίνει ότι δεν θα βελτιστοποιήσετε πλήρως το χρόνο σας στο MetaMask. Βασικές λειτουργίες (όπως λεπτομέρειες των tokens, βέλτιστες ρυθμίσεις τελών συναλλαγών και άλλα) δεν θα είναι διαθέσιμες σε εσάς.",
+      "description_off2": "Turning this off also disables all features within",
+      "description_off2_related_features1": "security and privacy, backup and sync",
+      "description_off2_related_features1_and": "and",
+      "description_off2_related_features2": "notifications.",
       "title_on": "Ενεργοποίηση βασικών λειτουργιών",
       "description_on": "Για να βελτιστοποιήσετε το χρόνο σας στο MetaMask, θα πρέπει να ενεργοποιήσετε αυτή τη λειτουργία. Οι βασικές λειτουργίες (όπως οι λεπτομέρειες του token, οι βέλτιστες ρυθμίσεις τελών συναλλαγών, οι ειδοποιήσεις και άλλες) είναι σημαντικές για την εμπειρία στο web3.",
       "checkbox_label": "Το κατανοώ και θέλω να συνεχίσω",
@@ -3804,7 +3824,8 @@
       "permit_revoke": "Κατάργηση άδειας",
       "permit_NFTs": "Αίτημα ανάληψης",
       "signature_siwe": "Αίτημα σύνδεσης",
-      "contract_interaction": "Αίτημα συναλλαγής"
+      "contract_interaction": "Αίτημα συναλλαγής",
+      "transfer": "Transfer request"
     },
     "sub_title": {
       "permit": "Αυτός ο ιστότοπος θέλει άδεια για να δαπανήσει τα tokens σας.",
@@ -3856,7 +3877,8 @@
     "none": "Τίποτα",
     "advanced_details": "Λεπτομέρειες για προχωρημένους",
     "interacting_with": "Αλληλεπίδραση με",
-    "review": "Review"
+    "review": "Επισκόπηση",
+    "transferRequest": "Transfer request"
   },
   "change_in_simulation_modal": {
     "title": "Τα αποτελέσματα έχουν αλλάξει",
@@ -3908,9 +3930,9 @@
     "fetching_quote": "Λήψη προσφοράς"
   },
   "quote_expired_modal": {
-    "title": "New quotes are available",
-    "description": "Rates update every 10 seconds, so tap Get new quote when you're ready.",
-    "get_new_quote": "Get new quote"
+    "title": "Υπάρχουν διαθέσιμες νέες προσφορές",
+    "description": "Οι τιμές ενημερώνονται κάθε 10 δευτερόλεπτα, οπότε πατήστε \"Ζητήστε νέα προσφορά\" όταν είστε έτοιμοι.",
+    "get_new_quote": "Ζητήστε νέα προσφορά"
   },
   "bridge_transaction_details": {
     "status": "Κατάσταση",
@@ -3926,5 +3948,26 @@
     "transaction_details": "Λεπτομέρειες συναλλαγής",
     "bridge_to_chain": "Διασύνδεση προς {{chainName}}",
     "recipient": "Αποδέκτης"
+  },
+  "backupAndSync": {
+    "title": "Backup and sync",
+    "description": "Back up your accounts and sync settings.",
+    "enabling": "Enabling backup and sync",
+    "disabling": "Disabling backup and sync",
+    "enable": {
+      "title": "Turn on backup and sync",
+      "confirmation": "When you turn on backup and sync, you’re also turning on basic functionality. Do you want to continue?",
+      "description": "Backup and sync lets us store encrypted data for your custom settings and features. This keeps your MetaMask experience the same across devices and restores settings and features if you ever need to reinstall MetaMask.",
+      "updatePreferences": "You can update your preferences at any time in",
+      "settingsPath": "Settings > Backup and sync."
+    },
+    "privacyLink": "Learn how we protect your privacy",
+    "features": {
+      "accounts": "Accounts"
+    },
+    "manageWhatYouSync": {
+      "title": "Manage what you sync",
+      "description": "Turn on what’s synced between your devices."
+    }
   }
 }

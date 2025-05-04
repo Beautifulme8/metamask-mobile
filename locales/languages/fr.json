@@ -446,6 +446,14 @@
     "multisrp": {
       "title": "Ajoutez plusieurs phrases secrètes de récupération",
       "subtitle": "Importez et utilisez plusieurs portefeuilles dans MetaMask"
+    },
+    "solana": {
+      "title": "Solana est désormais pris en charge",
+      "subtitle": "Créez un compte Solana pour commencer"
+    },
+    "backupAndSync": {
+      "title": "Introducing backup and sync",
+      "subtitle": "Back up your accounts and sync settings."
     }
   },
   "wallet": {
@@ -730,6 +738,7 @@
     "receive": "RECEVOIR"
   },
   "accounts": {
+    "srp_index": "SRP #{{index}}",
     "snap_account_tag": "Snaps (Bêta)",
     "create_new_account": "Créer un nouveau compte",
     "import_account": "Importer un compte",
@@ -982,11 +991,9 @@
     "networks_desc": "Ajouter et modifier des réseaux RPC personnalisés",
     "network_name_label": "Nom du réseau",
     "network_name_placeholder": "Nom du réseau (facultatif)",
-    "network_rpc_url_label": "URL de l’appel de procédure à distance",
+    "network_rpc_url_label": "URL RPC",
     "network_rpc_name_label": "Nom du RPC",
     "network_rpc_placeholder": "Nouveau réseau RPC",
-    "network_failover_rpc_url_label": "Basculement vers l’URL de l’appel de procédure à distance",
-    "failover": "Basculement",
     "network_chain_id_label": "ID de chaîne",
     "network_chain_id_placeholder": "ID de chaîne",
     "network_symbol_label": "Symbole",
@@ -2861,7 +2868,7 @@
     }
   },
   "swaps": {
-    "title": "Swap",
+    "title": "Échanger",
     "onboarding": {
       "get_the": "Bénéficiez en permanence",
       "best_price": "du meilleur prix",
@@ -3505,6 +3512,7 @@
     "connect_hardware_wallet": "Connecter un compte",
     "import_wallet_or_account": "Importer un portefeuille ou un compte",
     "add_account": "Créer un nouveau compte",
+    "add_multichain_account": "Create a new {{networkName}} account",
     "create_an_account": "Créer un nouveau compte",
     "add_new_account": "Compte Ethereum",
     "import_srp": "Phrase secrète de récupération",
@@ -3512,7 +3520,11 @@
     "import_account": "Clé privée",
     "add_bitcoin_account_testnet": "Compte Bitcoin testnet",
     "add_bitcoin_account_mainnet": "Compte Bitcoin",
-    "add_solana_account": "Compte Solana"
+    "add_solana_account": "Compte Solana",
+    "headers": {
+      "bitcoin": "Bitcoin",
+      "solana": "Solana"
+    }
   },
   "show_nft": {
     "show_nft_title": "Afficher le NFT",
@@ -3535,13 +3547,14 @@
     "title": "Solana sur MetaMask",
     "create_solana_account": "Créer un compte Solana",
     "not_now": "Pas maintenant",
-    "got_it": "J’ai compris",
+    "view_solana_account": "Voir le compte Solana",
     "feature_1_title": "Envoyez, recevez et échangez des jetons",
     "feature_1_description": "Transférez et effectuez des transactions avec des jetons tels que SOL, USDC, etc.",
     "feature_2_title": "Importer des comptes Solana",
     "feature_2_description": "Importez une phrase secrète de récupération pour migrer votre compte Solana depuis un autre portefeuille.",
     "feature_3_title": "D’autres fonctionnalités seront bientôt disponibles",
-    "feature_3_description": "Les dapps Solana, les NFT, la prise en charge des portefeuilles matériels, etc., seront bientôt disponibles."
+    "feature_3_description": "Les dapps Solana, les NFT, la prise en charge des portefeuilles matériels, etc., seront bientôt disponibles.",
+    "learn_more": "En savoir plus sur les comptes Solana"
   },
   "ipfs_gateway_banner": {
     "ipfs_gateway_banner_title": "Passerelle IPFS",
@@ -3575,6 +3588,9 @@
       "body_prefix": "Vous pouvez gagner jusqu’à",
       "body_suffix": "par an en prêtant vos {{tokenSymbol}}.",
       "start_earning": "Commencez à générer des revenus"
+    },
+    "service_interruption_banner": {
+      "maintenance_message": "Maintenance en cours. Le service sera bientôt rétabli !"
     }
   },
   "stake": {
@@ -3715,6 +3731,10 @@
     "sheet": {
       "title_off": "Désactiver la fonctionnalité de base",
       "description_off": "Cela signifie que vous n’optimiserez pas complètement votre temps sur MetaMask. Vous n’aurez pas accès aux fonctions de base (comme les détails des jetons, les réglages optimaux du gaz, etc.).",
+      "description_off2": "Turning this off also disables all features within",
+      "description_off2_related_features1": "security and privacy, backup and sync",
+      "description_off2_related_features1_and": "and",
+      "description_off2_related_features2": "notifications.",
       "title_on": "Activer la fonctionnalité de base",
       "description_on": "Pour optimiser votre temps sur MetaMask, vous devez activer cette fonction. Les fonctions de base (comme les détails des jetons, les réglages optimaux du gaz, les notifications et autres) améliorent votre expérience Web3.",
       "checkbox_label": "Je comprends et je veux continuer",
@@ -3804,7 +3824,8 @@
       "permit_revoke": "Supprimer l’autorisation",
       "permit_NFTs": "Demande de retrait",
       "signature_siwe": "Demande de connexion",
-      "contract_interaction": "Demande de transaction"
+      "contract_interaction": "Demande de transaction",
+      "transfer": "Transfer request"
     },
     "sub_title": {
       "permit": "Ce site demande l’autorisation de dépenser vos jetons.",
@@ -3856,7 +3877,8 @@
     "none": "Aucun",
     "advanced_details": "Détails avancés",
     "interacting_with": "Interagissant avec",
-    "review": "Review"
+    "review": "Examiner",
+    "transferRequest": "Transfer request"
   },
   "change_in_simulation_modal": {
     "title": "Les résultats ont changé",
@@ -3908,9 +3930,9 @@
     "fetching_quote": "Récupération de la cotation"
   },
   "quote_expired_modal": {
-    "title": "New quotes are available",
-    "description": "Rates update every 10 seconds, so tap Get new quote when you're ready.",
-    "get_new_quote": "Get new quote"
+    "title": "De nouvelles cotations sont disponibles",
+    "description": "Les taux de change sont mis à jour toutes les 10 secondes. Appuyez sur « Obtenir une nouvelle cotation » lorsque vous êtes prêt.",
+    "get_new_quote": "Obtenir une nouvelle cotation"
   },
   "bridge_transaction_details": {
     "status": "État",
@@ -3918,13 +3940,34 @@
     "total_gas_fee": "Montant total des frais de gaz",
     "estimated_completion": "Temps estimé pour la réalisation de l’opération",
     "bridge_step_action_bridge_complete": "{{destSymbol}} reçu sur {{destChainName}}",
-    "bridge_step_action_bridge_pending": "Recevoir {{destSymbol}} sur {{destChainName}}",
+    "bridge_step_action_bridge_pending": "Recevant {{destSymbol}} sur {{destChainName}}",
     "bridge_step_action_swap_complete": "A échangé {{srcSymbol}} contre {{destSymbol}}",
-    "bridge_step_action_swap_pending": "Échanger {{srcSymbol}} contre {{destSymbol}}",
+    "bridge_step_action_swap_pending": "Échangeant {{srcSymbol}} contre {{destSymbol}}",
     "view_on_block_explorer": "Afficher sur l’explorateur de blocs",
     "block_explorer_description": "Cette transaction se déroule sur deux réseaux. Le premier lien indique la source ; le second indique la destination une fois qu’elle est confirmée.",
     "transaction_details": "Détails de la transaction",
-    "bridge_to_chain": "Établir une passerelle vers {{chainName}}",
+    "bridge_to_chain": "Passerelle vers {{chainName}}",
     "recipient": "Destinataire"
+  },
+  "backupAndSync": {
+    "title": "Backup and sync",
+    "description": "Back up your accounts and sync settings.",
+    "enabling": "Enabling backup and sync",
+    "disabling": "Disabling backup and sync",
+    "enable": {
+      "title": "Turn on backup and sync",
+      "confirmation": "When you turn on backup and sync, you’re also turning on basic functionality. Do you want to continue?",
+      "description": "Backup and sync lets us store encrypted data for your custom settings and features. This keeps your MetaMask experience the same across devices and restores settings and features if you ever need to reinstall MetaMask.",
+      "updatePreferences": "You can update your preferences at any time in",
+      "settingsPath": "Settings > Backup and sync."
+    },
+    "privacyLink": "Learn how we protect your privacy",
+    "features": {
+      "accounts": "Accounts"
+    },
+    "manageWhatYouSync": {
+      "title": "Manage what you sync",
+      "description": "Turn on what’s synced between your devices."
+    }
   }
 }

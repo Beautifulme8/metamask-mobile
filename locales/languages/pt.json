@@ -30,8 +30,8 @@
     },
     "insufficient_balance": {
       "title": "Fundos insuficientes",
-      "message": "Você não tem %{nativeCurrency} suficientes em sua conta para pagar as taxas de rede.",
-      "buy_action": "Compre %{nativeCurrency}"
+      "message": "Você não tem %{nativeCurrency} suficiente em sua conta para pagar as taxas de rede.",
+      "buy_action": "Comprar %{nativeCurrency}"
     }
   },
   "blockaid_banner": {
@@ -83,7 +83,7 @@
     "connector": "em"
   },
   "autocomplete": {
-    "placeholder": "Pesquisar por token, local ou endereço",
+    "placeholder": "Pesquisar por token, site ou endereço",
     "recents": "Recentes",
     "favorites": "Favoritos",
     "sites": "Sites",
@@ -444,8 +444,16 @@
       "subtitle": "Controle a visualização do seu saldo nas configurações"
     },
     "multisrp": {
-      "title": "Adicione múltiplas frases secretas de recuperação",
+      "title": "Adicione múltiplas Frases de Recuperação Secretas",
       "subtitle": "Importe e use múltiplas carteiras na MetaMask"
+    },
+    "solana": {
+      "title": "Agora compatível com Solana",
+      "subtitle": "Crie uma conta Solana para começar"
+    },
+    "backupAndSync": {
+      "title": "Introducing backup and sync",
+      "subtitle": "Back up your accounts and sync settings."
     }
   },
   "wallet": {
@@ -730,6 +738,7 @@
     "receive": "RECEBER"
   },
   "accounts": {
+    "srp_index": "SRP #{{index}}",
     "snap_account_tag": "Snaps (Beta)",
     "create_new_account": "Criar nova conta",
     "import_account": "Importar uma conta",
@@ -793,14 +802,14 @@
     "show_accounts": "Exibir",
     "hide_accounts": "Ocultar",
     "labels": {
-      "bitcoin_testnet_account_name": "Conta Testnet do Bitcoin",
+      "bitcoin_testnet_account_name": "Conta na testnet do Bitcoin",
       "bitcoin_account_name": "Conta Bitcoin",
-      "solana_devnet_account_name": "Conta Devnet Solana",
-      "solana_testnet_account_name": "Conta Testnet Solana",
+      "solana_devnet_account_name": "Conta na devnet do Solana",
+      "solana_testnet_account_name": "Conta na testnet do Solana",
       "solana_account_name": "Conta Solana"
     },
     "error_messages": {
-      "failed_to_create_account": "Não foi possível criar conta {{clientType}}"
+      "failed_to_create_account": "Falha ao criar a conta {{clientType}}"
     }
   },
   "toast": {
@@ -985,8 +994,6 @@
     "network_rpc_url_label": "URL da RPC",
     "network_rpc_name_label": "Nome da RPC",
     "network_rpc_placeholder": "Nova rede RPC",
-    "network_failover_rpc_url_label": "URL da RPC de comutação por falha",
-    "failover": "Comutação por falha",
     "network_chain_id_label": "ID da cadeia",
     "network_chain_id_placeholder": "ID da cadeia",
     "network_symbol_label": "Símbolo",
@@ -1508,7 +1515,7 @@
     "gas_fee_slow": "LENTO",
     "hex_data": "Dados hexa",
     "custom_nonce": "Nonce",
-    "custom_nonce_tooltip": "Este é o número da transação de uma conta. O valor nonce da primeira transação é 0 e vai aumentando em ordem sequencial.",
+    "custom_nonce_tooltip": "Este é o número da transação de uma conta. O nonce da primeira transação é 0 e aumenta em ordem sequencial.",
     "this_is_an_advanced": "Esse é um recurso avançado usado para cancelar ou acelerar qualquer transação pendente.",
     "current_suggested_nonce": "Nonce atual sugerido:",
     "edit_transaction_nonce": "Editar nonce da transação",
@@ -2112,7 +2119,7 @@
     "info_text_2": "Isso garantirá que somente você poderá acessar seus fundos e permitirá que você recupere a carteira caso perca seu dispositivo",
     "cta_text": "Criar senha",
     "creating_password": "Criando senha...",
-    "srp_list_selection": "Selecione a frase secreta de recuperação"
+    "srp_list_selection": "Selecionar Frase de Recuperação Secreta"
   },
   "account_backup_step_1": {
     "remind_me_later": "Lembre-me mais tarde",
@@ -3505,6 +3512,7 @@
     "connect_hardware_wallet": "Conectar uma conta",
     "import_wallet_or_account": "Importar uma carteira ou conta",
     "add_account": "Criar uma nova conta",
+    "add_multichain_account": "Create a new {{networkName}} account",
     "create_an_account": "Criar uma nova conta",
     "add_new_account": "Conta Ethereum",
     "import_srp": "Frase de recuperação secreta",
@@ -3512,7 +3520,11 @@
     "import_account": "Chave privada",
     "add_bitcoin_account_testnet": "Conta testnet do Bitcoin",
     "add_bitcoin_account_mainnet": "Conta Bitcoin",
-    "add_solana_account": "Conta Solana"
+    "add_solana_account": "Conta Solana",
+    "headers": {
+      "bitcoin": "Bitcoin",
+      "solana": "Solana"
+    }
   },
   "show_nft": {
     "show_nft_title": "Exibir NFT",
@@ -3535,13 +3547,14 @@
     "title": "Solana na MetaMask",
     "create_solana_account": "Crie uma conta Solana",
     "not_now": "Agora não",
-    "got_it": "Entendi",
+    "view_solana_account": "Ver conta Solana",
     "feature_1_title": "Envie, receba e troque tokens",
     "feature_1_description": "Transfira e faça transações com tokens como SOL, USDC e muitos outros.",
     "feature_2_title": "Importe contas Solana",
     "feature_2_description": "Importe uma Frase de Recuperação Secreta para migrar sua conta Solana a partir de outra carteira.",
     "feature_3_title": "Mais recursos em breve",
-    "feature_3_description": "Dapps e NFTs Solana, além de suporte à carteira de hardware e muito mais em breve."
+    "feature_3_description": "Dapps e NFTs Solana, além de suporte à carteira de hardware e muito mais em breve.",
+    "learn_more": "Saiba mais sobre contas Solana"
   },
   "ipfs_gateway_banner": {
     "ipfs_gateway_banner_title": "Gateway de IPFS",
@@ -3575,6 +3588,9 @@
       "body_prefix": "Você pode ganhar até",
       "body_suffix": "por ano emprestando seu {{tokenSymbol}}.",
       "start_earning": "Comece a ganhar"
+    },
+    "service_interruption_banner": {
+      "maintenance_message": "Estamos em manutenção. Estaremos on-line novamente em breve!"
     }
   },
   "stake": {
@@ -3715,6 +3731,10 @@
     "sheet": {
       "title_off": "Desativar funcionalidade básica",
       "description_off": "Isso significa que você não otimizará totalmente seu tempo na MetaMask. Os recursos básicos (como detalhes de tokens, configurações ideais de gás e outros) não estarão disponíveis.",
+      "description_off2": "Turning this off also disables all features within",
+      "description_off2_related_features1": "security and privacy, backup and sync",
+      "description_off2_related_features1_and": "and",
+      "description_off2_related_features2": "notifications.",
       "title_on": "Ativar funcionalidade básica",
       "description_on": "Para otimizar seu tempo na MetaMask, você precisará ativar este recurso. Funções básicas (como detalhes dos tokens, configurações ideais de gás, notificações e outras) são importantes para a experiência na web3.",
       "checkbox_label": "Entendo e quero continuar",
@@ -3804,21 +3824,22 @@
       "permit_revoke": "Remover permissão",
       "permit_NFTs": "Solicitação de saque",
       "signature_siwe": "Solicitação de login",
-      "contract_interaction": "Solicitação de transação"
+      "contract_interaction": "Solicitação de transação",
+      "transfer": "Transfer request"
     },
     "sub_title": {
       "permit": "Este site quer permissão para gastar seus tokens.",
       "permit_NFTs": "Este site quer permissão para sacar seus NFTs.",
       "signature": "Revise os detalhes da solicitação antes de confirmar.",
       "signature_siwe": "Um site deseja que você faça login para comprovar que você é o titular desta conta.",
-      "contract_interaction": "Revise os detalhes da solicitação antes de confirmar."
+      "contract_interaction": "Revise os dados da solicitação antes de confirmar."
     },
     "request_from": "Solicitação de",
     "staking_from": "Staking de",
     "signing_in_with": "Fazendo login com",
     "message": "Mensagem",
     "personal_sign_tooltip": "Este site está solicitando sua assinatura",
-    "transaction_tooltip": "Este local está solicitando sua transação",
+    "transaction_tooltip": "Este site está solicitando sua transação",
     "details": "Detalhes",
     "qr_get_sign": "Obter assinatura",
     "qr_scan_text": "Leia com sua carteira de hardware",
@@ -3856,7 +3877,8 @@
     "none": "Nenhum",
     "advanced_details": "Detalhes avançados",
     "interacting_with": "Interagindo com",
-    "review": "Review"
+    "review": "Revisar",
+    "transferRequest": "Transfer request"
   },
   "change_in_simulation_modal": {
     "title": "Os resultados mudaram",
@@ -3908,9 +3930,9 @@
     "fetching_quote": "Buscando cotação"
   },
   "quote_expired_modal": {
-    "title": "New quotes are available",
-    "description": "Rates update every 10 seconds, so tap Get new quote when you're ready.",
-    "get_new_quote": "Get new quote"
+    "title": "Novas cotações estão disponíveis",
+    "description": "As taxas são atualizadas a cada 10 segundos. Portanto, toque em Obter nova cotação quando estiver pronto.",
+    "get_new_quote": "Obter nova cotação"
   },
   "bridge_transaction_details": {
     "status": "Status",
@@ -3919,12 +3941,33 @@
     "estimated_completion": "Conclusão est.",
     "bridge_step_action_bridge_complete": "{{destSymbol}} recebido em {{destChainName}}",
     "bridge_step_action_bridge_pending": "Recebendo {{destSymbol}} em {{destChainName}}",
-    "bridge_step_action_swap_complete": "Realizado swap de {{srcSymbol}} por {{destSymbol}}",
-    "bridge_step_action_swap_pending": "Realizado swap de {{srcSymbol}} por {{destSymbol}}",
-    "view_on_block_explorer": "Ver no Explorador de Blocos",
+    "bridge_step_action_swap_complete": "Trocou {{srcSymbol}} por {{destSymbol}}",
+    "bridge_step_action_swap_pending": "Trocou {{srcSymbol}} por {{destSymbol}}",
+    "view_on_block_explorer": "Ver no explorador de blocos",
     "block_explorer_description": "Esta transação está ativa em duas redes. O primeiro link mostra a origem; o segundo, mostra o destino após sua confirmação.",
     "transaction_details": "Detalhes da transação",
     "bridge_to_chain": "Fazer ponte para {{chainName}}",
     "recipient": "Destinatário"
+  },
+  "backupAndSync": {
+    "title": "Backup and sync",
+    "description": "Back up your accounts and sync settings.",
+    "enabling": "Enabling backup and sync",
+    "disabling": "Disabling backup and sync",
+    "enable": {
+      "title": "Turn on backup and sync",
+      "confirmation": "When you turn on backup and sync, you’re also turning on basic functionality. Do you want to continue?",
+      "description": "Backup and sync lets us store encrypted data for your custom settings and features. This keeps your MetaMask experience the same across devices and restores settings and features if you ever need to reinstall MetaMask.",
+      "updatePreferences": "You can update your preferences at any time in",
+      "settingsPath": "Settings > Backup and sync."
+    },
+    "privacyLink": "Learn how we protect your privacy",
+    "features": {
+      "accounts": "Accounts"
+    },
+    "manageWhatYouSync": {
+      "title": "Manage what you sync",
+      "description": "Turn on what’s synced between your devices."
+    }
   }
 }

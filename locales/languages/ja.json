@@ -446,6 +446,14 @@
     "multisrp": {
       "title": "複数のシークレットリカバリーフレーズの追加",
       "subtitle": "MetaMaskで複数のウォレットをインポートして使用します"
+    },
+    "solana": {
+      "title": "Solanaのサポート開始",
+      "subtitle": "さっそくSolanaアカウントを作成しましょう"
+    },
+    "backupAndSync": {
+      "title": "Introducing backup and sync",
+      "subtitle": "Back up your accounts and sync settings."
     }
   },
   "wallet": {
@@ -730,6 +738,7 @@
     "receive": "受取"
   },
   "accounts": {
+    "srp_index": "SRP #{{index}}",
     "snap_account_tag": "Snap (ベータ)",
     "create_new_account": "新規アカウントの作成",
     "import_account": "アカウントのインポート",
@@ -985,8 +994,6 @@
     "network_rpc_url_label": "RPC URL",
     "network_rpc_name_label": "RPC名",
     "network_rpc_placeholder": "新しいRPCネットワーク",
-    "network_failover_rpc_url_label": "フェイルオーバーRPC URL",
-    "failover": "フェイルオーバー",
     "network_chain_id_label": "チェーンID",
     "network_chain_id_placeholder": "チェーンID",
     "network_symbol_label": "シンボル",
@@ -3505,6 +3512,7 @@
     "connect_hardware_wallet": "アカウントを接続",
     "import_wallet_or_account": "ウォレットまたはアカウントをインポート",
     "add_account": "新規アカウントを作成",
+    "add_multichain_account": "Create a new {{networkName}} account",
     "create_an_account": "新規アカウントを作成",
     "add_new_account": "イーサリアムアカウント",
     "import_srp": "シークレットリカバリーフレーズ",
@@ -3512,7 +3520,11 @@
     "import_account": "秘密鍵",
     "add_bitcoin_account_testnet": "ビットコインテストネットアカウント",
     "add_bitcoin_account_mainnet": "ビットコインアカウント",
-    "add_solana_account": "Solanaアカウント"
+    "add_solana_account": "Solanaアカウント",
+    "headers": {
+      "bitcoin": "Bitcoin",
+      "solana": "Solana"
+    }
   },
   "show_nft": {
     "show_nft_title": "NFTを表示",
@@ -3535,13 +3547,14 @@
     "title": "MetaMaskでSolana",
     "create_solana_account": "Solanaアカウントを作成",
     "not_now": "後で",
-    "got_it": "了解",
+    "view_solana_account": "Solanaアカウントを表示",
     "feature_1_title": "トークンの送金、受取、スワップ",
     "feature_1_description": "SOLやUSDCなどのトークンの送金や取引を行います。",
     "feature_2_title": "Solanaアカウントのインポート",
     "feature_2_description": "シークレットリカバリーフレーズをインポートして、他のウォレットからSolanaアカウントを移行します。",
     "feature_3_title": "他の機能も近日追加予定",
-    "feature_3_description": "Solana DApp、NFT、ハードウェアウォレットのサポート、その他機能も近日追加予定。"
+    "feature_3_description": "Solana DApp、NFT、ハードウェアウォレットのサポート、その他機能も近日追加予定。",
+    "learn_more": "Solanaアカウントの詳細"
   },
   "ipfs_gateway_banner": {
     "ipfs_gateway_banner_title": "IPFSゲートウェイ",
@@ -3575,6 +3588,9 @@
       "body_prefix": "{{tokenSymbol}}を貸して年間最大",
       "body_suffix": "の収入を獲得できます。",
       "start_earning": "収益化を開始"
+    },
+    "service_interruption_banner": {
+      "maintenance_message": "メンテナンス中のためご利用いただけません。再開まで今しばらくお待ちください。"
     }
   },
   "stake": {
@@ -3715,6 +3731,10 @@
     "sheet": {
       "title_off": "基本機能をオフにする",
       "description_off": "これは、MetaMaskでの時間が完全に最適化されないことを意味します。基本機能 (トークンの詳細、最適なガス設定など) は利用できません。",
+      "description_off2": "Turning this off also disables all features within",
+      "description_off2_related_features1": "security and privacy, backup and sync",
+      "description_off2_related_features1_and": "and",
+      "description_off2_related_features2": "notifications.",
       "title_on": "基本機能をオンにする",
       "description_on": "MetaMaskでの時間を最適化するには、この機能をオンにする必要があります。基本機能 (トークンの詳細、最適なガス設定、通知など) は、Web3エクスペリエンスに重要です。",
       "checkbox_label": "理解したうえで続行します",
@@ -3804,7 +3824,8 @@
       "permit_revoke": "アクセス許可を取り消す",
       "permit_NFTs": "出金リクエスト",
       "signature_siwe": "サインイン要求",
-      "contract_interaction": "トランザクション要求"
+      "contract_interaction": "トランザクション要求",
+      "transfer": "Transfer request"
     },
     "sub_title": {
       "permit": "このサイトがトークンの使用許可を求めています。",
@@ -3856,7 +3877,8 @@
     "none": "なし",
     "advanced_details": "高度な詳細",
     "interacting_with": "相手",
-    "review": "Review"
+    "review": "確認",
+    "transferRequest": "Transfer request"
   },
   "change_in_simulation_modal": {
     "title": "結果が変更になりました",
@@ -3908,9 +3930,9 @@
     "fetching_quote": "クォートを取得中"
   },
   "quote_expired_modal": {
-    "title": "New quotes are available",
-    "description": "Rates update every 10 seconds, so tap Get new quote when you're ready.",
-    "get_new_quote": "Get new quote"
+    "title": "新しい価格が利用可能です",
+    "description": "レートは10秒ごとに更新されます。準備ができたら「新しい価格を取得」をタップしてください。",
+    "get_new_quote": "新しい価格を取得"
   },
   "bridge_transaction_details": {
     "status": "ステータス",
@@ -3926,5 +3948,26 @@
     "transaction_details": "トランザクションの詳細",
     "bridge_to_chain": "{{chainName}}へのブリッジ",
     "recipient": "受取人"
+  },
+  "backupAndSync": {
+    "title": "Backup and sync",
+    "description": "Back up your accounts and sync settings.",
+    "enabling": "Enabling backup and sync",
+    "disabling": "Disabling backup and sync",
+    "enable": {
+      "title": "Turn on backup and sync",
+      "confirmation": "When you turn on backup and sync, you’re also turning on basic functionality. Do you want to continue?",
+      "description": "Backup and sync lets us store encrypted data for your custom settings and features. This keeps your MetaMask experience the same across devices and restores settings and features if you ever need to reinstall MetaMask.",
+      "updatePreferences": "You can update your preferences at any time in",
+      "settingsPath": "Settings > Backup and sync."
+    },
+    "privacyLink": "Learn how we protect your privacy",
+    "features": {
+      "accounts": "Accounts"
+    },
+    "manageWhatYouSync": {
+      "title": "Manage what you sync",
+      "description": "Turn on what’s synced between your devices."
+    }
   }
 }

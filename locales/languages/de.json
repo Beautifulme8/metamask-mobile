@@ -446,6 +446,14 @@
     "multisrp": {
       "title": "Mehrere geheime Wiederherstellungsphrasen hinzufügen",
       "subtitle": "Mehrere Wallets in MetaMask importieren und verwenden"
+    },
+    "solana": {
+      "title": "Solana wird jetzt unterstützt",
+      "subtitle": "Erstellen Sie ein Solana-Konto, um loszulegen"
+    },
+    "backupAndSync": {
+      "title": "Introducing backup and sync",
+      "subtitle": "Back up your accounts and sync settings."
     }
   },
   "wallet": {
@@ -730,6 +738,7 @@
     "receive": "EMPFANGEN"
   },
   "accounts": {
+    "srp_index": "SRP #{{index}}",
     "snap_account_tag": "Snaps (Beta)",
     "create_new_account": "Neues Konto erstellen",
     "import_account": "Ein Konto importieren",
@@ -985,8 +994,6 @@
     "network_rpc_url_label": "RPC-URL",
     "network_rpc_name_label": "RPC-Name",
     "network_rpc_placeholder": "Neues RPC-Netzwerk",
-    "network_failover_rpc_url_label": "RPC-URL-Failover",
-    "failover": "Failover",
     "network_chain_id_label": "Chain-ID",
     "network_chain_id_placeholder": "Chain-ID",
     "network_symbol_label": "Symbol",
@@ -3505,6 +3512,7 @@
     "connect_hardware_wallet": "Ein Konto verbinden",
     "import_wallet_or_account": "Eine Wallet oder ein Konto importieren",
     "add_account": "Neues Konto erstellen",
+    "add_multichain_account": "Create a new {{networkName}} account",
     "create_an_account": "Neues Konto erstellen",
     "add_new_account": "Ethereum-Konto",
     "import_srp": "Geheime Wiederherstellungsphrase",
@@ -3512,7 +3520,11 @@
     "import_account": "Privater Schlüssel",
     "add_bitcoin_account_testnet": "Bitcoin-Testnet-Konto",
     "add_bitcoin_account_mainnet": "Bitcoin-Konto",
-    "add_solana_account": "Solana-Konto"
+    "add_solana_account": "Solana-Konto",
+    "headers": {
+      "bitcoin": "Bitcoin",
+      "solana": "Solana"
+    }
   },
   "show_nft": {
     "show_nft_title": "NFT anzeigen",
@@ -3535,13 +3547,14 @@
     "title": "Solana auf MetaMask",
     "create_solana_account": "Solana-Konto erstellen",
     "not_now": "Nicht jetzt",
-    "got_it": "Verstanden",
+    "view_solana_account": "Solana-Konto anzeigen",
     "feature_1_title": "Tokens senden, empfangen und tauschen",
     "feature_1_description": "Übertragen und handeln Sie mit Tokens wie SOL, USDC und viele mehr.",
     "feature_2_title": "Solana-Konten importieren",
     "feature_2_description": "Importieren Sie eine geheime Wiederherstellungsphrase, um Ihr Solana-Konto von einer anderen Wallet zu migrieren.",
     "feature_3_title": "Weitere Funktionen in Kürze",
-    "feature_3_description": "Solana-DApps, NFTs, Hardware-Wallet-Unterstützung und vieles mehr in Kürze verfügbar."
+    "feature_3_description": "Solana-DApps, NFTs, Hardware-Wallet-Unterstützung und vieles mehr in Kürze verfügbar.",
+    "learn_more": "Erfahren Sie mehr über Solana-Konten"
   },
   "ipfs_gateway_banner": {
     "ipfs_gateway_banner_title": "IPFS-Gateway",
@@ -3575,6 +3588,9 @@
       "body_prefix": "Sie könnten bis zu",
       "body_suffix": "pro Jahr verdienen, indem Sie Ihre {{tokenSymbol}} verleihen.",
       "start_earning": "Mit dem Verdienen beginnen"
+    },
+    "service_interruption_banner": {
+      "maintenance_message": "Wir sind wegen Wartungsarbeiten nicht erreichbar. Wir sind bald wieder online!"
     }
   },
   "stake": {
@@ -3715,6 +3731,10 @@
     "sheet": {
       "title_off": "Grundfunktionalität ausschalten",
       "description_off": "Dies bedeutet, dass Sie Ihre Zeit auf MetaMask nicht vollständig optimieren können. Grundlegende Funktionen (wie Token-Details, optimale Gas-Einstellungen und andere) stehen Ihnen nicht zur Verfügung.",
+      "description_off2": "Turning this off also disables all features within",
+      "description_off2_related_features1": "security and privacy, backup and sync",
+      "description_off2_related_features1_and": "and",
+      "description_off2_related_features2": "notifications.",
       "title_on": "Grundfunktionalität einschalten",
       "description_on": "Um Ihre Zeit auf MetaMask zu optimieren, müssen Sie diese Funktion einschalten. Grundlegende Funktionen (wie Token-Details, optimale Gas-Einstellungen, Benachrichtigungen und andere) sind für das Web3-Erlebnis wichtig.",
       "checkbox_label": "Ich verstehe und möchte fortfahren",
@@ -3804,7 +3824,8 @@
       "permit_revoke": "Genehmigung entfernen",
       "permit_NFTs": "Auszahlungsanfrage",
       "signature_siwe": "Anmeldeanfrage",
-      "contract_interaction": "Transaktionsanfrage"
+      "contract_interaction": "Transaktionsanfrage",
+      "transfer": "Transfer request"
     },
     "sub_title": {
       "permit": "Diese Website möchte die Genehmigung, Ihre Tokens auszugeben.",
@@ -3856,7 +3877,8 @@
     "none": "Keine",
     "advanced_details": "Erweiterte Details",
     "interacting_with": "Interaktion mit",
-    "review": "Review"
+    "review": "Überprüfen",
+    "transferRequest": "Transfer request"
   },
   "change_in_simulation_modal": {
     "title": "Ergebnisse haben sich geändert",
@@ -3908,9 +3930,9 @@
     "fetching_quote": "Angebot einholen"
   },
   "quote_expired_modal": {
-    "title": "New quotes are available",
-    "description": "Rates update every 10 seconds, so tap Get new quote when you're ready.",
-    "get_new_quote": "Get new quote"
+    "title": "Neue Angebote sind verfügbar",
+    "description": "Die Preise werden alle 10 Sekunden aktualisiert. Tippen Sie also auf „Neues Angebot einholen“, wenn Sie bereit sind.",
+    "get_new_quote": "Neues Angebot einholen"
   },
   "bridge_transaction_details": {
     "status": "Status",
@@ -3926,5 +3948,26 @@
     "transaction_details": "Transaktionsdetails",
     "bridge_to_chain": "Bridge zu {{chainName}}",
     "recipient": "Empfänger"
+  },
+  "backupAndSync": {
+    "title": "Backup and sync",
+    "description": "Back up your accounts and sync settings.",
+    "enabling": "Enabling backup and sync",
+    "disabling": "Disabling backup and sync",
+    "enable": {
+      "title": "Turn on backup and sync",
+      "confirmation": "When you turn on backup and sync, you’re also turning on basic functionality. Do you want to continue?",
+      "description": "Backup and sync lets us store encrypted data for your custom settings and features. This keeps your MetaMask experience the same across devices and restores settings and features if you ever need to reinstall MetaMask.",
+      "updatePreferences": "You can update your preferences at any time in",
+      "settingsPath": "Settings > Backup and sync."
+    },
+    "privacyLink": "Learn how we protect your privacy",
+    "features": {
+      "accounts": "Accounts"
+    },
+    "manageWhatYouSync": {
+      "title": "Manage what you sync",
+      "description": "Turn on what’s synced between your devices."
+    }
   }
 }

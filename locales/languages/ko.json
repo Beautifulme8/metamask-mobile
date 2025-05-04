@@ -446,6 +446,14 @@
     "multisrp": {
       "title": "여러 비밀복구구문 추가",
       "subtitle": "MetaMask로 여러 지갑 가져와 사용하기"
+    },
+    "solana": {
+      "title": "이제 솔라나가 지원됩니다",
+      "subtitle": "솔라나 계정을 만들고 시작하세요"
+    },
+    "backupAndSync": {
+      "title": "Introducing backup and sync",
+      "subtitle": "Back up your accounts and sync settings."
     }
   },
   "wallet": {
@@ -730,6 +738,7 @@
     "receive": "받기"
   },
   "accounts": {
+    "srp_index": "SRP #{{index}}",
     "snap_account_tag": "Snap(베타)",
     "create_new_account": "신규 계정 생성",
     "import_account": "계정 가져오기",
@@ -982,11 +991,9 @@
     "networks_desc": "맞춤 RPC 네트워크 추가 및 편집",
     "network_name_label": "네트워크 이름",
     "network_name_placeholder": "네트워크 이름 (선택 사항)",
-    "network_rpc_url_label": "RPC URL",
+    "network_rpc_url_label": "RPC Url",
     "network_rpc_name_label": "RPC 이름",
     "network_rpc_placeholder": "신규 RPC 네트워크",
-    "network_failover_rpc_url_label": "대체 RPC URL",
-    "failover": "대체",
     "network_chain_id_label": "체인 ID",
     "network_chain_id_placeholder": "체인 ID",
     "network_symbol_label": "기호",
@@ -3505,6 +3512,7 @@
     "connect_hardware_wallet": "계정 연결",
     "import_wallet_or_account": "지갑 또는 계정 가져오기",
     "add_account": "새 계정 만들기",
+    "add_multichain_account": "Create a new {{networkName}} account",
     "create_an_account": "새 계정 만들기",
     "add_new_account": "이더리움 계정",
     "import_srp": "비밀복구구문",
@@ -3512,7 +3520,11 @@
     "import_account": "개인 키",
     "add_bitcoin_account_testnet": "비트코인 테스트넷 계정",
     "add_bitcoin_account_mainnet": "비트코인 계정",
-    "add_solana_account": "솔라나 계정"
+    "add_solana_account": "솔라나 계정",
+    "headers": {
+      "bitcoin": "Bitcoin",
+      "solana": "Solana"
+    }
   },
   "show_nft": {
     "show_nft_title": "NFT 표시",
@@ -3535,13 +3547,14 @@
     "title": "MetaMask를 통한 솔라나 이용",
     "create_solana_account": "솔라나 계정 만들기",
     "not_now": "나중에",
-    "got_it": "확인",
+    "view_solana_account": "솔라나 계정 보기",
     "feature_1_title": "토큰 스왑 또는 주고 받기",
     "feature_1_description": "SOL, USDC 등 다양한 토큰을 전송하고 트랜잭션을 진행하세요.",
     "feature_2_title": "솔라나 계정 가져오기",
     "feature_2_description": "다른 지갑에서 솔라나 계정을 마이그레이션하려면 비밀복구구문을 가져와야 합니다.",
     "feature_3_title": "솔라나 디앱, NFTs, 하드웨어 지갑 지원 등",
-    "feature_3_description": "솔라나 디앱, NFT, 하드웨어 지갑 지원 등 더 많은 기능이 곧 추가됩니다."
+    "feature_3_description": "솔라나 디앱, NFT, 하드웨어 지갑 지원 등 더 많은 기능이 곧 추가됩니다.",
+    "learn_more": "솔라나 계정에 대해 더 자세히 알아보기"
   },
   "ipfs_gateway_banner": {
     "ipfs_gateway_banner_title": "IPFS 게이트웨이",
@@ -3575,6 +3588,9 @@
       "body_prefix": "연간 최대",
       "body_suffix": "의 수익을 올릴 수 있습니다({{tokenSymbol}} 빌려줄 경우).",
       "start_earning": "수익화 시작"
+    },
+    "service_interruption_banner": {
+      "maintenance_message": "현재 점검 중입니다. 빠른 시일 내에 서비스를 재개하겠습니다!"
     }
   },
   "stake": {
@@ -3715,6 +3731,10 @@
     "sheet": {
       "title_off": "기본 기능 끄기",
       "description_off": "이렇게 하면 MetaMask에서 시간을 완전히 최적화할 수 없습니다. 기본 기능(토큰 세부 정보, 최적의 가스 설정 등)을 사용할 수 없게 됩니다.",
+      "description_off2": "Turning this off also disables all features within",
+      "description_off2_related_features1": "security and privacy, backup and sync",
+      "description_off2_related_features1_and": "and",
+      "description_off2_related_features2": "notifications.",
       "title_on": "기본 기능 켜기",
       "description_on": "MetaMask에서 시간을 최적화하려면 이 기능을 켜야 합니다. 기본 기능(토큰 세부 정보, 최적의 가스 설정, 알림 등)은 웹3 경험에 중요한 요소입니다.",
       "checkbox_label": "이해했습니다. 계속 진행하겠습니다",
@@ -3804,7 +3824,8 @@
       "permit_revoke": "권한 제거",
       "permit_NFTs": "출금 요청",
       "signature_siwe": "로그인 요청",
-      "contract_interaction": "트랜잭션 요청"
+      "contract_interaction": "트랜잭션 요청",
+      "transfer": "Transfer request"
     },
     "sub_title": {
       "permit": "이 사이트에서 토큰 사용 권한을 요청합니다.",
@@ -3856,7 +3877,8 @@
     "none": "없음",
     "advanced_details": "고급 세부 정보",
     "interacting_with": "상호작용 대상:",
-    "review": "Review"
+    "review": "검토",
+    "transferRequest": "Transfer request"
   },
   "change_in_simulation_modal": {
     "title": "결과가 변경되었습니다",
@@ -3908,9 +3930,9 @@
     "fetching_quote": "견적 가져오기"
   },
   "quote_expired_modal": {
-    "title": "New quotes are available",
-    "description": "Rates update every 10 seconds, so tap Get new quote when you're ready.",
-    "get_new_quote": "Get new quote"
+    "title": "새로운 견적이 있습니다",
+    "description": "환율은 10초마다 업데이트됩니다. 준비가 되면 '새 견적 받기'를 탭하세요.",
+    "get_new_quote": "새 견적 받기"
   },
   "bridge_transaction_details": {
     "status": "상태",
@@ -3926,5 +3948,26 @@
     "transaction_details": "트랜잭션 세부 사항",
     "bridge_to_chain": "{{chainName}}(으)로 브릿지",
     "recipient": "받는 사람"
+  },
+  "backupAndSync": {
+    "title": "Backup and sync",
+    "description": "Back up your accounts and sync settings.",
+    "enabling": "Enabling backup and sync",
+    "disabling": "Disabling backup and sync",
+    "enable": {
+      "title": "Turn on backup and sync",
+      "confirmation": "When you turn on backup and sync, you’re also turning on basic functionality. Do you want to continue?",
+      "description": "Backup and sync lets us store encrypted data for your custom settings and features. This keeps your MetaMask experience the same across devices and restores settings and features if you ever need to reinstall MetaMask.",
+      "updatePreferences": "You can update your preferences at any time in",
+      "settingsPath": "Settings > Backup and sync."
+    },
+    "privacyLink": "Learn how we protect your privacy",
+    "features": {
+      "accounts": "Accounts"
+    },
+    "manageWhatYouSync": {
+      "title": "Manage what you sync",
+      "description": "Turn on what’s synced between your devices."
+    }
   }
 }

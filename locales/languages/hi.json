@@ -446,6 +446,14 @@
     "multisrp": {
       "title": "कई सीक्रेट रिकवरी फ्रेज़ जोड़ें",
       "subtitle": "MetaMask में एकाधिक वॉलेट इंपोर्ट करें और उनका उपयोग करें"
+    },
+    "solana": {
+      "title": "Solana अब सपोर्टेड है",
+      "subtitle": "शुरू करने के लिए एक Solana अकाउंट बनाएं"
+    },
+    "backupAndSync": {
+      "title": "Introducing backup and sync",
+      "subtitle": "Back up your accounts and sync settings."
     }
   },
   "wallet": {
@@ -730,6 +738,7 @@
     "receive": "प्राप्त करें"
   },
   "accounts": {
+    "srp_index": "SRP #{{index}}",
     "snap_account_tag": "Snaps (बीटा)",
     "create_new_account": "नया खाता बनाएं",
     "import_account": "एक खाता इम्पोर्ट करें",
@@ -982,11 +991,9 @@
     "networks_desc": "कस्टम RPC नेटवर्क को जोड़ें और संपादित करें",
     "network_name_label": "नेटवर्क का नाम",
     "network_name_placeholder": "नेटवर्क का नाम (वैकल्पिक)",
-    "network_rpc_url_label": "RPC URL",
+    "network_rpc_url_label": "RPC Url",
     "network_rpc_name_label": "RPC नाम",
     "network_rpc_placeholder": "नया RPC नेटवर्क ",
-    "network_failover_rpc_url_label": "फेलओवर RPC URL",
-    "failover": "फेलओवर",
     "network_chain_id_label": "चेन ID",
     "network_chain_id_placeholder": "चेन ID",
     "network_symbol_label": "प्रतीक",
@@ -3505,6 +3512,7 @@
     "connect_hardware_wallet": "किसी अकाउंट को कनेक्ट करें",
     "import_wallet_or_account": "किसी वॉलेट या अकाउंट को इंपोर्ट करें",
     "add_account": "एक नया अकाउंट बनाएं",
+    "add_multichain_account": "Create a new {{networkName}} account",
     "create_an_account": "एक नया अकाउंट बनाएं",
     "add_new_account": "Ethereum अकाउंट",
     "import_srp": "सीक्रेट रिकवरी फ्रेज़",
@@ -3512,7 +3520,11 @@
     "import_account": "प्राइवेट की (key)",
     "add_bitcoin_account_testnet": "Bitcoin टैस्टनेट (testnet) अकाउंट",
     "add_bitcoin_account_mainnet": "Bitcoin अकाउंट",
-    "add_solana_account": "Solana अकाउंट"
+    "add_solana_account": "Solana अकाउंट",
+    "headers": {
+      "bitcoin": "Bitcoin",
+      "solana": "Solana"
+    }
   },
   "show_nft": {
     "show_nft_title": "NFT दिखाएं",
@@ -3535,13 +3547,14 @@
     "title": "MetaMask पर Solana",
     "create_solana_account": "Solana अकाउंट बनाएं",
     "not_now": "अभी नहीं",
-    "got_it": "समझ गए",
+    "view_solana_account": "Solana अकाउंट देखें",
     "feature_1_title": "टोकन भेजें, प्राप्त करें और स्वैप करें",
     "feature_1_description": "SOL, USDC आदि जैसे टोकन के साथ ट्रांसफर और लेन-देन करें।",
     "feature_2_title": "Solana एकाउंट्स इम्पोर्ट करें",
     "feature_2_description": "अपने Solana अकाउंट को किसी अन्य वॉलेट से स्थानांतरित करने के लिए एक सीक्रेट रिकवरी फ्रेज़ इंपोर्ट करें।",
     "feature_3_title": "अधिक फीचर्स जल्द ही आ रहे हैं",
-    "feature_3_description": "Solana dapps, NFTs, हार्डवेयर वॉलेट सपोर्ट और बहुत कुछ जल्द ही आने वाला है।"
+    "feature_3_description": "Solana dapps, NFTs, हार्डवेयर वॉलेट सपोर्ट और बहुत कुछ जल्द ही आने वाला है।",
+    "learn_more": "Solana एकाउंट्स के बारे में अधिक जानें"
   },
   "ipfs_gateway_banner": {
     "ipfs_gateway_banner_title": "IPFS गेटवे",
@@ -3575,6 +3588,9 @@
       "body_prefix": "आप  तक कमा सकते हैं",
       "body_suffix": "प्रति वर्ष अपना {{tokenSymbol}} उधार देकर।",
       "start_earning": "कमाना शुरु करें"
+    },
+    "service_interruption_banner": {
+      "maintenance_message": "हम रखरखाव की वजह से उपलब्ध नहीं हैं। हम जल्द ही ऑनलाइन वापस आएँगे!"
     }
   },
   "stake": {
@@ -3715,6 +3731,10 @@
     "sheet": {
       "title_off": "बेसिक फंक्शनलिटी को बंद करें",
       "description_off": "इसका मतलब यह है कि आप MetaMask पर अपना समय सबसे अच्छे तरीके से इस्तेमाल नहीं कर पाएंगे। बेसिक फीचर्स (जैसे, टोकन विवरण, ऑप्टीमल गैस सेटिंग्स और अन्य) आपके लिए उपलब्ध नहीं होंगे।",
+      "description_off2": "Turning this off also disables all features within",
+      "description_off2_related_features1": "security and privacy, backup and sync",
+      "description_off2_related_features1_and": "and",
+      "description_off2_related_features2": "notifications.",
       "title_on": "बेसिक फंक्शनलिटी को चालू करें",
       "description_on": "MetaMask पर अपना समय अच्छे तरीके से इस्तेमाल करने के लिए, आपको इस फीचर को चालू करना होगा। बुनियादी कार्य (जैसे, टोकन विवरण, ऑप्टीमल गैस सेटिंग्स, नोटिफिकेशंस और अन्य) Web3 अनुभव के लिए महत्वपूर्ण हैं।",
       "checkbox_label": "मैं समझता/समझती हूं और जारी रखना चाहता/चाहती हूं",
@@ -3804,7 +3824,8 @@
       "permit_revoke": "अनुमति हटाएं",
       "permit_NFTs": "विदड्रॉवल का अनुरोध",
       "signature_siwe": "साइन-इन का अनुरोध",
-      "contract_interaction": "ट्रांसेक्शन का अनुरोध"
+      "contract_interaction": "ट्रांसेक्शन का अनुरोध",
+      "transfer": "Transfer request"
     },
     "sub_title": {
       "permit": "यह साइट आपके टोकन खर्च करने की अनुमति चाहती है।",
@@ -3856,7 +3877,8 @@
     "none": "कोई नहीं",
     "advanced_details": "एडवांस्ड विवरण",
     "interacting_with": "के साथ इंटरैक्ट कर रहा है",
-    "review": "Review"
+    "review": "समीक्षा करें",
+    "transferRequest": "Transfer request"
   },
   "change_in_simulation_modal": {
     "title": "परिणाम बदल गए हैं",
@@ -3908,9 +3930,9 @@
     "fetching_quote": "कोटेशन लाया जा रहा है"
   },
   "quote_expired_modal": {
-    "title": "New quotes are available",
-    "description": "Rates update every 10 seconds, so tap Get new quote when you're ready.",
-    "get_new_quote": "Get new quote"
+    "title": "नये कोटेशन उपलब्ध हैं",
+    "description": "दरें हर 10 सेकंड में अपडेट होती हैं, इसलिए जब आप तैयार हों तो नया कोटेशन प्राप्त करें पर टैप करें।",
+    "get_new_quote": "नया कोटेशन प्राप्त करें"
   },
   "bridge_transaction_details": {
     "status": "स्टेटस",
@@ -3926,5 +3948,26 @@
     "transaction_details": "ट्रांसेक्शन संबंधी विवरण",
     "bridge_to_chain": "{{chainName}} पर ब्रिज करें",
     "recipient": "प्राप्तकर्ता"
+  },
+  "backupAndSync": {
+    "title": "Backup and sync",
+    "description": "Back up your accounts and sync settings.",
+    "enabling": "Enabling backup and sync",
+    "disabling": "Disabling backup and sync",
+    "enable": {
+      "title": "Turn on backup and sync",
+      "confirmation": "When you turn on backup and sync, you’re also turning on basic functionality. Do you want to continue?",
+      "description": "Backup and sync lets us store encrypted data for your custom settings and features. This keeps your MetaMask experience the same across devices and restores settings and features if you ever need to reinstall MetaMask.",
+      "updatePreferences": "You can update your preferences at any time in",
+      "settingsPath": "Settings > Backup and sync."
+    },
+    "privacyLink": "Learn how we protect your privacy",
+    "features": {
+      "accounts": "Accounts"
+    },
+    "manageWhatYouSync": {
+      "title": "Manage what you sync",
+      "description": "Turn on what’s synced between your devices."
+    }
   }
 }
